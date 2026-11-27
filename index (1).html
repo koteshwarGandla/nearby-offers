@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearby — Local weather & offers</title>
+<meta name="description" content="Discover weather and places around you by choosing to share your location.">
+<style>
+:root{--bg:#08111e;--panel:#111f31;--panel2:#15263a;--text:#f2f7ff;--muted:#a5b5c9;--cyan:#55d8f4;--lime:#c5f36b;--line:rgba(255,255,255,.09)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#163250 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}main{max-width:480px;margin:auto;padding:22px 17px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--lime));display:grid;place-items:center;color:#06131d;font-weight:900}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 10px}.hero{padding:24px 20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(24,49,76,.95),rgba(15,29,46,.96));box-shadow:0 20px 50px rgba(0,0,0,.2)}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700}.hero h1{font-size:29px;line-height:1.13;margin:10px 0 10px;letter-spacing:-.6px}.hero p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 18px}.button{width:100%;border:0;border-radius:14px;padding:15px 14px;font-weight:800;font-size:15px;background:linear-gradient(90deg,var(--cyan),#9ee9b9);color:#07131e;cursor:pointer}.button:active{transform:scale(.99)}.notice{font-size:11px;color:#9fb0c5;line-height:1.5;margin:12px 0 0}.status{margin-top:12px;color:var(--muted);font-size:13px;min-height:18px}.section{margin-top:24px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.section h2{font-size:17px;margin:0}.section-head span{font-size:12px;color:var(--muted)}.weather{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.weather-left .place{font-size:13px;color:var(--muted)}.weather-left .temp{font-size:36px;font-weight:750;margin:4px 0}.weather-left .desc{font-size:13px}.weather-right{font-size:43px}.weather-extra{display:flex;gap:10px;margin-top:12px}.mini{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px}.mini small{color:var(--muted);display:block;margin-bottom:5px}.mini strong{font-size:14px}.offers{display:grid;gap:11px}.offer{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:13px;align-items:center}.offer-icon{width:54px;height:54px;border-radius:15px;background:#223b50;display:grid;place-items:center;font-size:27px;flex-shrink:0}.offer h3{margin:0 0 4px;font-size:14px}.offer p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.tag{margin-top:7px;display:inline-block;color:var(--lime);font-size:11px;font-weight:700}.mapbox{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:12px}.mapbox iframe{border:0;border-radius:11px;width:100%;height:220px;background:#16273a}.mapplaceholder{height:170px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:25px}.foot{text-align:center;color:#74879d;font-size:11px;line-height:1.6;margin-top:24px}.hidden{display:none}.location-label{font-size:12px;color:var(--muted);margin-top:9px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="brand"><div class="logo">N</div> nearby</div><div class="pill">Weather · Places · Offers</div></header>
+  <section class="hero">
+    <div class="eyebrow">Your neighborhood, at a glance</div>
+    <h1>Find good things<br>around you.</h1>
+    <p>See local weather and discover nearby ideas and offers. Share your location to personalize what you see.</p>
+    <button id="locBtn" class="button">📍 Check near me</button>
+    <div class="notice">Your browser will ask whether to allow location access. Coordinates are used in this page to look up weather and center the map; they are not sent to a site owner.</div>
+    <div id="status" class="status" aria-live="polite"></div>
+    <div id="coords" class="location-label hidden"></div>
+  </section>
+  <section class="section"><div class="section-head"><h2>Local weather</h2><span id="weatherPlace">Location not set</span></div>
+    <div class="weather"><div class="weather-left"><div class="place" id="weatherTitle">Weather near you</div><div class="temp" id="temp">--°</div><div class="desc" id="weatherDesc">Allow location to check conditions</div></div><div class="weather-right" id="weatherIcon">🌤️</div></div>
+    <div class="weather-extra"><div class="mini"><small>Feels like</small><strong id="feels">--°</strong></div><div class="mini"><small>Humidity</small><strong id="humidity">--%</strong></div><div class="mini"><small>Wind</small><strong id="wind">-- km/h</strong></div></div>
+  </section>
+  <section class="section"><div class="section-head"><h2>Nearby inspiration</h2><span>Sample ideas</span></div><div class="offers">
+    <div class="offer"><div class="offer-icon">☕</div><div><h3>Local café discovery</h3><p>Find a cozy spot for your next coffee break.</p><span class="tag">NEARBY IDEA</span></div></div>
+    <div class="offer"><div class="offer-icon">🍜</div><div><h3>Something tasty</h3><p>Explore food places and new flavors in your neighborhood.</p><span class="tag">LOCAL PICKS</span></div></div>
+    <div class="offer"><div class="offer-icon">🛍️</div><div><h3>Shop local</h3><p>Look for small businesses and seasonal deals around you.</p><span class="tag">COMMUNITY</span></div></div>
+  </div></section>
+  <section class="section"><div class="section-head"><h2>Your map</h2><span id="mapCaption">Waiting for location</span></div><div class="mapbox"><div class="mapplaceholder" id="mapPlaceholder">Share location to show your area on the map.</div><iframe id="map" class="hidden" title="Map centered on shared location" loading="lazy"></iframe></div></section>
+  <footer class="foot">Location sharing is optional. This demo does not store or send your coordinates to a site owner. Weather data: Open-Meteo.</footer>
+</main>
+<script>
+const btn=document.getElementById('locBtn'),statusEl=document.getElementById('status');
+const descMap={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Rime fog',51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Rain showers',82:'Heavy showers',95:'Thunderstorm'};
+const iconMap={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️'};
+btn.addEventListener('click',()=>{
+ if(!navigator.geolocation){statusEl.textContent='Location is not supported in this browser.';return;}
+ btn.disabled=true;btn.textContent='Getting your location…';statusEl.textContent='Your browser will ask you to allow location access.';
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  const lat=pos.coords.latitude,lon=pos.coords.longitude;
+  document.getElementById('coords').textContent=`Location shared with this page: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+  document.getElementById('coords').classList.remove('hidden');
+  document.getElementById('map').src=`https://www.openstreetmap.org/export/embed.html?bbox=${lon-0.015}%2C${lat-0.01}%2C${lon+0.015}%2C${lat+0.01}&layer=mapnik&marker=${lat}%2C${lon}`;
+  document.getElementById('map').classList.remove('hidden');document.getElementById('mapPlaceholder').classList.add('hidden');document.getElementById('mapCaption').textContent='Map centered on your shared location';
+  btn.disabled=false;btn.textContent='📍 Refresh my location';statusEl.textContent='Location permission granted for this page.';
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`);const d=await r.json();const c=d.current;document.getElementById('temp').textContent=Math.round(c.temperature_2m)+'°';document.getElementById('feels').textContent=Math.round(c.apparent_temperature)+'°';document.getElementById('humidity').textContent=c.relative_humidity_2m+'%';document.getElementById('wind').textContent=Math.round(c.wind_speed_10m)+' km/h';document.getElementById('weatherDesc').textContent=descMap[c.weather_code]||'Current conditions';document.getElementById('weatherIcon').textContent=iconMap[c.weather_code]||'🌤️';document.getElementById('weatherTitle').textContent='Weather at your location';document.getElementById('weatherPlace').textContent='Live weather';}catch(e){statusEl.textContent='Location shown; weather could not be loaded right now.'}
+ },err=>{btn.disabled=false;btn.textContent='📍 Try location again';statusEl.textContent=err.code===1?'Location permission was denied. You can enable it in browser settings.': 'Could not get location. Please try again.';}, {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
+</script>
+</body></html>
